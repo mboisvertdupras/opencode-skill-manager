@@ -1,0 +1,7 @@
+id = "skill-manager"
+name = "Skill manager"
+version = "0.1.0"
+contract = "1.19"
+description = "Turn OpenCode skills on or off globally or for the current project"
+entry = "init.js"
+license = "MIT"

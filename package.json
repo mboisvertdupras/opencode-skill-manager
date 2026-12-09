@@ -1,0 +1,29 @@
+{
+  "name": "opencode-skill-manager",
+  "version": "0.1.0",
+  "description": "Turn OpenCode skills on or off globally or for one project",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.ts"
+  },
+  "files": ["src", "rune"],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.5",
+    "effect": "4.1.0",
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@opencode/theme": "2.4.5",
+    "@opentui/core": "0.9.13",
+    "@opentui/solid": "0.9.13",
+    "@types/bun": "^1.4.5",
+    "solid-js": "1.9.17",
+    "typescript": "5"
+  }
+}
