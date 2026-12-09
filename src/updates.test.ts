@@ -19,6 +19,10 @@ describe("parseCheck", () => {
     expect(parseCheck(0, fixture("check-current.txt"))).toEqual([])
   })
 
+  test("exit 1 with only local changes is a result with nothing outdated", () => {
+    expect(parseCheck(1, fixture("check-local-changes.txt"))).toEqual([])
+  })
+
   test("a run that could not reach a source is not a result, though the CLI exits 0 and calls everything current", () => {
     expect(parseCheck(0, fixture("check-offline.txt"))).toBeUndefined()
   })

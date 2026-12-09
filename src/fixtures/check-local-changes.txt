@@ -1,0 +1,12 @@
+
+3 project skill(s) cannot be updated automatically (installed before skillPath tracking):
+  • agent-browser
+    To refresh: npx skills add vercel-labs/agent-browser -y
+  • vercel-react-best-practices
+    To refresh: npx skills add vercel-labs/agent-skills -y
+  • web-design-guidelines
+    To refresh: npx skills add vercel-labs/agent-skills -y
+✎ vercel-react-best-practices has local changes
+
+1 skill(s) differ from skills-lock.json; run npx skills install --force to restore them
+

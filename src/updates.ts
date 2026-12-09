@@ -38,14 +38,16 @@ const ANSI = /\x1b\[[0-9;]*m/g
 
 /**
  * The skills `skills check` reports as outdated, or undefined when the run failed or its output is not understood.
- * It prints `↑ <name> has an update` for each one and exits 1 when there is any. A source it could not reach prints a
+ * It prints `↑ <name> has an update` for each one and exits 1 when there is any, or when local changes make skills differ
+ * from the lock, which it reports with a `<n> skill(s) differ from skills-lock.json` line. A source it could not reach prints a
  * line starting with `✗` and may still exit 0, which would read as nothing outdated.
  */
 export function parseCheck(code: number | null, output: string) {
   const text = output.replace(ANSI, "")
   if (/^\s*✗/m.test(text)) return undefined
   const names = [...text.matchAll(/^↑ (.+) has an update$/gm)].map((match) => match[1]!)
-  if (code === 0 || (code === 1 && names.length > 0)) return names
+  const differs = /^\d+ skill\(s\) differ from skills-lock\.json/m.test(text)
+  if (code === 0 || (code === 1 && (names.length > 0 || differs))) return names
 }
 
 const cacheFile = (lock: Lock, extension: string) =>
