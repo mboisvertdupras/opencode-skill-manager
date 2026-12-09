@@ -1,0 +1,10 @@
+Checking for skill updates…
+
+Fetching 2 sources…
+Checking skills from source: anthropics/skills
+  ✗ Failed to check skills from anthropics/skills
+Checking skills from source: mattpocock/skills
+  ✗ Failed to check skills from mattpocock/skills
+✓ All global skills are up to date
+
+

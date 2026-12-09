@@ -1,0 +1,13 @@
+Checking for skill updates…
+
+Fetching 2 sources…
+Checking skills from source: anthropics/skills
+  7 new skills available from anthropics/skills: template, academy-guide, algorithmic-art, brand-guidelines, canvas-design, and 2 more
+    Tip: To install new skills, run npx skills update -g --discover
+Checking skills from source: vercel-labs/agent-skills
+↑ pdf has an update
+↑ docx has an update
+↑ web-design-guidelines has an update
+
+3 skill(s) can be updated; run npx skills update to install
+

@@ -1,0 +1,12 @@
+Checking for skill updates…
+
+Fetching 2 sources…
+Checking skills from source: anthropics/skills
+  19 new skills available from anthropics/skills: template, academy-guide, algorithmic-art, brand-guidelines, canvas-design, and 14 more
+    Tip: To install new skills, run npx skills update -g --discover
+Checking skills from source: mattpocock/skills
+  39 new skills available from mattpocock/skills: ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, and 34 more
+    Tip: To install new skills, run npx skills update -g --discover
+✓ All global skills are up to date
+
+
