@@ -35,7 +35,7 @@ export default Plugin.define({
         footer: `global ${state(skill.global)}  project ${state(skill.project)}`,
       })
 
-      await context.ui.dialog.select({
+      const closed = context.ui.dialog.select({
         title: "Skill manager",
         placeholder: "Filter skills",
         options: listed.skills.map(option),
@@ -51,6 +51,8 @@ export default Plugin.define({
           { bind: "ctrl+t", title: "toggle project", onTrigger: (id) => void toggle(id, "project") },
         ],
       })
+      context.ui.dialog.set({ size: "large" })
+      await closed
     }
 
     context.keymap.layer(() => ({

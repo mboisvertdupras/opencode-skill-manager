@@ -25,7 +25,7 @@ module.exports = plugin.defineWindow((ctx) => {
     let directory = "";
     let listed = { projectConfig: "", skills: [] };
 
-    // The RPC route is a POST whose body carries the method's input; `list` takes none.
+    // The RPC route is a POST whose body carries the method's input. `list` takes none, and `{ input: null }` fails its schema.
     async function call(method, input) {
         const path = `${RPC}${method}?location%5Bdirectory%5D=${Server.EncodeUri(directory)}`;
         const response = await Server.RequestAsync("POST", path, input === undefined ? {} : { input });
