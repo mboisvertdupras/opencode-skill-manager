@@ -84,7 +84,11 @@ function add(text: string, id: string) {
   if (policies?.children?.length) return applyEdits(text, [append(text, policies.children, line)])
   const properties = root?.type === "object" ? (root.children ?? []) : []
   if (policies || properties.length === 0) {
-    return applyEdits(text, modify(text, ["policies"], [{ action: "skill.use", resource: id, effect: "deny" }], FORMAT))
+    // modify spreads an object over several lines, so write an empty array and fill it with the one-line form.
+    const empty = applyEdits(text, modify(text, ["policies"], [], FORMAT))
+    const array = parsed(empty).policies!
+    const indent = indentOf(empty, array.parent!)
+    return applyEdits(empty, [{ offset: array.offset, length: array.length, content: `[${indent}  ${line}${indent}]` }])
   }
   const indent = indentOf(text, properties.at(-1)!)
   const array = indent.startsWith("\n") ? `[${indent}  ${line}${indent}]` : `[${line}]`

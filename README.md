@@ -21,13 +21,16 @@ Turning the skill back on removes the statement. The plugin never moves, renames
 ## Install
 
 Run `bun install` in the repository. Then add the plugin to the `plugins` list in your global
-`~/.config/opencode/opencode.json` and restart OpenCode:
+`~/.config/opencode/opencode.json`:
 
 ```jsonc
 {
   "plugins": ["/path/to/opencode-skill-manager"],
 }
 ```
+
+The server loads the plugin when you save the file. A TUI that was already open may need reopening before the command
+shows.
 
 For the OpenCode (Rune) app, also link the `rune` folder into the app's plugins folder, then quit and reopen the app.
 Link that folder, not the repository, because the app compiles every `.js` file in a plugin's folder.
@@ -72,8 +75,8 @@ such as `"resource": "experimental-*"`, are left alone and are not shown as swit
 - A skill that is off globally stays off in every project. OpenCode lets the earlier-loaded config win, so a project
   config cannot turn it back on.
 - A project toggle lives in that checkout's config file. Other worktrees and clones see it once you commit the file.
-- OpenCode reloads the registry a moment after the file changes. A session that is already running keeps the skills it
-  had when it started.
+- OpenCode reloads the registry a moment after the file changes. A session that is already running is told at its next
+  step that the skill is no longer available.
 
 ## Development
 

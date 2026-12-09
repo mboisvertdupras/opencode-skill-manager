@@ -24,6 +24,12 @@ describe("setDenied", () => {
     expect(next).toContain(`"model": "x"`)
   })
 
+  test("writes the first statement of an empty object on one line, and removing it leaves {}", () => {
+    const next = setDenied("{}", "pdf", true)
+    expect(next).toBe(`{\n  "policies": [\n    { "action": "skill.use", "resource": "pdf", "effect": "deny" }\n  ]\n}`)
+    expect(setDenied(next, "pdf", false)).toMatch(/^\s*\{\s*\}\s*$/)
+  })
+
   test("appends to existing policies and leaves wildcard and other statements alone", () => {
     const next = setDenied(JSONC, "pdf", true)
     expect(deniedSkills(next)).toEqual(new Set(["pdf"]))
