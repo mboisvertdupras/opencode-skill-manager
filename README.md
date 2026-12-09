@@ -19,10 +19,28 @@ OpenCode removes a denied skill from its registry wherever the skill came from: 
 `~/.claude/skills`, `~/.agents/skills`, a project's `.opencode/skills`, a plugin, an MCP server, or the built-in ones.
 Turning the skill back on removes the statement. The plugin never moves, renames or deletes skill files.
 
+## Requirements
+
+- OpenCode 2.4.5. The plugin depends on `@opencode/plugin` 2.4.5 and has not been tried with other versions.
+- [Bun](https://bun.sh) or npm, to install the plugin's dependencies once. OpenCode does not install them for a plugin
+  loaded from a local folder: without them the plugin fails to load with `Cannot find package 'jsonc-parser'`.
+- `npx` on the `PATH` of the OpenCode server, for update checks. It comes with Node.js. Without it everything else
+  works and the checks fail quietly.
+- macOS for the OpenCode (Rune) app. The link below points into the app's macOS plugins folder.
+
 ## Install
 
-Run `bun install` in the repository. Then add the plugin to the `plugins` list in your global
-`~/.config/opencode/opencode.json`:
+Clone the repository and install its dependencies:
+
+```bash
+git clone https://github.com/mboisvertdupras/opencode-skill-manager
+cd opencode-skill-manager
+bun install    # or: npm install
+pwd            # the absolute path to use below
+```
+
+Then add the clone's absolute path to the `plugins` list in your global `~/.config/opencode/opencode.json` (create the
+file if you have none):
 
 ```jsonc
 {
@@ -31,13 +49,25 @@ Run `bun install` in the repository. Then add the plugin to the `plugins` list i
 ```
 
 The server loads the plugin when you save the file. A TUI that was already open may need reopening before the command
-shows.
+shows. Install the dependencies before you add the entry: if the plugin already failed to load for a missing package,
+installing later does not fix it until you restart OpenCode (`opencode service restart` when you use its background
+service).
 
-For the OpenCode (Rune) app, also link the `rune` folder into the app's plugins folder, then quit and reopen the app.
-Link that folder, not the repository, because the app compiles every `.js` file in a plugin's folder.
+OpenCode also accepts a Git spec in `plugins`, clones it and installs the dependencies itself. This loads the server
+plugin and the TUI part, and pins the commit it cloned:
+
+```jsonc
+{
+  "plugins": ["git+https://github.com/mboisvertdupras/opencode-skill-manager.git"],
+}
+```
+
+The OpenCode (Rune) app needs the clone, because it loads the dialog from a folder you link into its plugins folder.
+Run this in the clone, then quit and reopen the app. Link the `rune` folder, not the repository, because the app
+compiles every `.js` file in a plugin's folder.
 
 ```bash
-ln -s /path/to/opencode-skill-manager/rune ~/Library/Application\ Support/rune-opencode/plugins/skill-manager
+ln -s "$(pwd)/rune" ~/Library/Application\ Support/rune-opencode/plugins/skill-manager
 ```
 
 The Rune entry calls the server plugin, so the `plugins` entry above is needed for it as well.
@@ -88,6 +118,7 @@ from, in OpenCode's order: the project's `.opencode/skills`, the global config's
 `.claude/skills` from the project up to the filesystem root and in your home, then the folders that skills which are on
 load from, which covers plugin folders. When it finds the skill, it shows the one-line `description` from its
 frontmatter. An MCP skill that is off is labelled by the server its ID starts with.
+
 ## Files a toggle writes
 
 - A global toggle writes the global config in `~/.config/opencode` (or `$XDG_CONFIG_HOME/opencode`, or
@@ -155,7 +186,9 @@ of projects you have not opened in OpenCode since the server started.
 The plugin reads the lines `↑ <name> has an update` from `check`'s output and treats a line starting with `✗` as a
 failed check, because the CLI prints `✗ Failed to check skills from <source>` and still exits 0 when it cannot reach a
 source. Since the plugin always runs `skills@latest`, a new CLI version that words these lines differently stops the
-marks from appearing until the plugin is changed. The tests run the parser against output captured from the CLI.
+marks from appearing until the plugin is changed. The tests run the parser against sample output in the shape the CLI
+prints.
+
 ## Limits
 
 - A skill that is off shows a description only when its SKILL.md has a one-line `description`. A plugin skill that is

@@ -3,6 +3,16 @@
   "version": "0.1.0",
   "description": "Turn OpenCode skills on or off globally or for one project",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mboisvertdupras/opencode-skill-manager.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "skills",
+    "skill-manager"
+  ],
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
