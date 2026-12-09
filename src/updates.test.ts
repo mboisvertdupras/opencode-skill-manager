@@ -6,7 +6,7 @@ import { DAY, due, parseCheck } from "./updates"
 const fixture = (name: string) => readFileSync(join(import.meta.dir, "fixtures", name), "utf8")
 
 describe("parseCheck", () => {
-  test("reads every outdated skill from real `skills check -g` output", () => {
+  test("reads every outdated skill from `skills check -g` output", () => {
     const names = parseCheck(1, fixture("check-global.txt"))
     expect(names).toEqual(["pdf", "docx", "web-design-guidelines"])
   })
